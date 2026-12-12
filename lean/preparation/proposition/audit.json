@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero coefficients are outside the admissible triple. At offset zero the optimizer and every applicable comparison are still required.",
+      "clause": "domains",
+      "conclusion": "The target imposes the optimizer conclusions for every admissible triple of coefficients and for the full range of real offsets.",
+      "definitions": "The quantities in the hypotheses are the quadratic, inverse-cube and cap coefficients, the real offset, and the scaled half-gap of the centered profile.",
+      "dependencies": "Ordinary real order and arithmetic determine the admissible domains directly. The frozen input introduces these through Mathlib.",
+      "hypotheses": "The three coefficient inequalities are strict. Candidate half-gaps are strictly positive, while negative and zero offsets are permitted.",
+      "nonvacuity": "For instance, all three coefficients and a trial half-gap may be one, and an offset may freely be zero.",
+      "quantifiers": "The three independently quantified real coefficients are introduced before the optimizer function. The target later quantifies all real offsets and all positive half-gap candidates.",
+      "scope_and_credit": "The coefficient and variable domains come from the first formula paragraph of the original prediction in issue 43669.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For negative offsets the subtracted square can be positive. At zero offset and at positive offsets the subtracted square vanishes.",
+      "clause": "profile-and-scale",
+      "conclusion": "The Lean formula has the quadratic term, the inverse-cube term and the centered difference of two squared positive parts from the source.",
+      "definitions": "The real power with exponent the reciprocal of five is the positive fifth root of the full positive ratio. The subtraction in the cap term is inside the multiplier.",
+      "dependencies": "The target expresses the two positive parts with ordinary maximums and uses a real exponent for the root.",
+      "hypotheses": "The positivity of the quadratic and inverse-cube coefficients gives a positive base for the fifth root. Positive half-gaps also make the inverse-cube term defined as in the prose.",
+      "nonvacuity": "The definitions assign a finite real value at every admissible positive half-gap and give a positive scale.",
+      "quantifiers": "The scale depends on the fixed coefficients. The profile gives a cost for each real offset and each positive half-gap.",
+      "scope_and_credit": "Issue 43669 defines the centered profile and the scale. The preceding relative-curvature theorem supplies context for the same centered expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The half-gap zero is excluded from minimality and comparisons. The optimizer itself belongs to the positive domain.",
+      "clause": "unique-minimum",
+      "conclusion": "The reverse implication supplies minimality at the displayed optimizer. The forward implication gives uniqueness among all positive minimizers.",
+      "definitions": "A positive candidate is a global minimizer when its profile value is at most the profile value of every positive competitor.",
+      "dependencies": "The pinned declaration provides attainment and the global quadratic gap. A strictly positive quadratic penalty for any different half-gap gives uniqueness.",
+      "hypotheses": "The coefficients are positive and the two half-gap variables in the minimality equivalence each range over positive reals.",
+      "nonvacuity": "The separately required positivity of the optimizer supplies an admissible candidate, so the reverse implication genuinely exhibits a minimum.",
+      "quantifiers": "A single real-valued optimizer function is existentially quantified for fixed coefficients. Each of its values is examined at every real offset.",
+      "scope_and_credit": "The unique positive minimizer is expressly requested in issue 43669. The later TrureTuring result is credited for the answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a positive candidate equal to the offset, the cap positive part is zero and the equation still applies.",
+      "clause": "stationarity",
+      "conclusion": "A candidate satisfying the stationarity equation must equal the unique optimizer. Substituting the optimizer also gives the equation.",
+      "definitions": "The left side multiplies twice the fourth power of the candidate by the sum of the linear term and the weighted positive part.",
+      "dependencies": "The upstream theorem supplies the stationary optimizer. The opening post specifies strict increase of the stationary expression, which the citation proof uses for root uniqueness.",
+      "hypotheses": "The same positive coefficients and the same real offset appear in the stationarity test and in the minimizing profile.",
+      "nonvacuity": "The positive optimizer is an admissible candidate and satisfies the equation, giving an actual positive solution.",
+      "quantifiers": "For each real offset, the equivalence ranges over every strictly positive candidate half-gap.",
+      "scope_and_credit": "The prediction and its acceptance criterion ask for characterization of the optimizer. The equivalent order of the two sides in Lean preserves that request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is equality when the trial half-gap is the optimizer, and its right and left sides are meaningful across both offset phases.",
+      "clause": "global-gap",
+      "conclusion": "Lean places the quadratic term on the smaller side and the excess cost on the larger side, agreeing with the frozen lower-bound formula.",
+      "definitions": "The excess cost is the trial profile value minus the optimizing profile value. The comparison term uses the squared distance multiplied by the quadratic coefficient.",
+      "dependencies": "The pinned optimizer theorem states the same global bound with the same coefficient for every positive trial.",
+      "hypotheses": "Both compared half-gaps are positive, since the optimizer is positive and the trial half-gap is explicitly restricted.",
+      "nonvacuity": "There are positive trials distinct from the optimizer. At each such trial the positive coefficient makes the quadratic lower bound strictly positive.",
+      "quantifiers": "The inequality is required at each real offset for every positive trial half-gap.",
+      "scope_and_credit": "The conjectured global estimate has coefficient equal to the quadratic coefficient. The later tighter estimate on the restricted interval is outside this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The offset equal to the scale satisfies the weak inequality and is included in the plateau.",
+      "clause": "plateau",
+      "conclusion": "The implication makes the optimizer equal to the scale throughout the plateau phase, with the order of the comparison preserved.",
+      "definitions": "The plateau value is the same positive fifth-root scale defined beside the centered profile.",
+      "dependencies": "The pinned declaration has the same plateau implication for the same root and optimizer.",
+      "hypotheses": "The coefficient hypotheses hold throughout, and the plateau hypothesis is weak inequality between the scale and the offset.",
+      "nonvacuity": "For every admissible triple the offset may be chosen to equal the scale or to exceed it.",
+      "quantifiers": "Every real offset at or above the scale is subject to the plateau equality.",
+      "scope_and_credit": "The plateau is stated directly in the original prediction. The earlier relative-curvature result gives background on the plateau of the scalar value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At negative offsets the lower endpoint is zero. At nonnegative offsets below the scale the lower endpoint is the offset.",
+      "clause": "active-branch",
+      "conclusion": "The pair of Lean inequalities means the optimizer lies strictly between the maximum endpoint and the scale.",
+      "definitions": "The lower endpoint is the maximum of zero and the offset. The upper endpoint is the positive fifth-root scale.",
+      "dependencies": "The two strict inequalities appear together as the active-phase clause of the pinned theorem.",
+      "hypotheses": "The phase hypothesis is strict inequality below the scale and applies without a sign condition on the offset.",
+      "nonvacuity": "Since the scale is positive, the phase admits offset zero and also strictly negative offsets.",
+      "quantifiers": "For each real offset strictly below the scale, both strict inequalities concern the same optimizer value.",
+      "scope_and_credit": "The strict active range is part of the original scalar prediction. It concerns the optimizing half-gap for each offset.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When offsets coincide the increment and bound both vanish. Pairs that straddle the plateau threshold are included.",
+      "clause": "offset-comparison",
+      "conclusion": "The conjunction gives monotonicity and the exact requested upper estimate for the optimizer increment between the ordered offsets.",
+      "definitions": "In both differences the first offset or optimizer value is subtracted from the second. The denominator is the sum of the quadratic and cap coefficients.",
+      "dependencies": "The pinned theorem gives the same lower estimate and a stronger upper bound whose denominator is five times the quadratic coefficient plus the cap coefficient.",
+      "hypotheses": "The offsets are ordered and the coefficients are strictly positive, giving a nonnegative numerator and a positive denominator.",
+      "nonvacuity": "The ordered pairs include distinct offsets such as zero and one, as well as all pairs of equal offsets.",
+      "quantifiers": "Both real offsets are universally quantified for the same coefficients and the same optimizer function, subject only to their stated order.",
+      "scope_and_credit": "Issue 43669 gives the weaker denominator explicitly. The sharper global modulus and its optimality are credited to the later proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1d4dcee6cc554cc326a058c271b94fef0aab31227cbba58e23d39f48055a81f",
+  "repository": "lean4human/L4H-20261212-120941-7454-CenteredMovingCapProfileOptimalHalfGap",
+  "reviewer_operation": "site-review-4ijpHgIpNE6W0gKe22ZIg-1Xi5U5RFZmF9wrjjSbl2s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening post gives the coefficient and offset domains, the centered profile, the optimizer and its stationary characterization, the global quadratic gap, both offset phases, and the two-sided comparison for ordered offsets. Every obligation is anchored to the frozen manuscript and target. The fifth-root definition from the plateau is used throughout the same optimizer family. The final acceptance paragraph identifies quantitative reconstruction of true Hessian near-minimizers as a further obligation. The later TrureTuring theorem answers the frozen scalar question and includes additional estimates beyond its stated scope.",
+  "source_digest": "faba4415b7d94ccb70d3f085e9cab852dbea44b3998288b63c8bd02a94171579",
+  "target_id": "proposition"
+}
