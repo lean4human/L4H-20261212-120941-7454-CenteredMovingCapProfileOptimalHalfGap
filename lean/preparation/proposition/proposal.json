@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The coefficients $A,b,D$ are positive real numbers. The offset $w$ is any real number and the scaled half-gap $y$ ranges over the positive reals.",
+      "id": "domains",
+      "lean_fragment": "∀ A b D : ℝ, 0 < A → 0 < b → 0 < D →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x_+=\\max\\{0,x\\}$ and set $k=(3b/(2A))^{1/5}$. For each real offset $w$, define the centered profile on $y>0$ by\n$$F_w(y)=Ay^2+\\frac{b}{y^3}+D\\big((y-w)_+^2-(-w)_+^2\\big).$$",
+      "id": "profile-and-scale",
+      "lean_fragment": "let k := (3 * b / (2 * A)) ^ ((5 : ℝ)⁻¹)\n    let F (w y : ℝ) :=\n      A * y^2 + b / y^3 + D * ((max 0 (y - w))^2 - (max 0 (-w))^2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $F_w$ has a unique minimizer $z(w)>0$.",
+      "id": "unique-minimum",
+      "lean_fragment": "0 < z w ∧\n        (∀ y > 0, (2 * y^4 * (A * y + D * max 0 (y - w)) = 3 * b) ↔ y = z w) ∧\n        (∀ y > 0, (∀ t > 0, F w y ≤ F w t) ↔ y = z w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive $y$ equals $z(w)$ if and only if\n$$2y^4\\big(Ay+D(y-w)_+\\big)=3b.$$",
+      "id": "stationarity",
+      "lean_fragment": "∀ y > 0, (2 * y^4 * (A * y + D * max 0 (y - w)) = 3 * b) ↔ y = z w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the global gap estimate\n$$F_w(y)-F_w(z(w))\\ge A\\big(y-z(w)\\big)^2$$\nholds for every $y>0$ and every real $w$.",
+      "id": "global-gap",
+      "lean_fragment": "∀ y > 0, A * (y - z w)^2 ≤ F w y - F w (z w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $z(w)=k$ when $w\\ge k$",
+      "id": "plateau",
+      "lean_fragment": "k ≤ w → z w = k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\max\\{0,w\\}<z(w)<k$ when $w<k$.",
+      "id": "active-branch",
+      "lean_fragment": "w < k → max 0 w < z w ∧ z w < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Finally, prove that for every pair of real offsets $w_1\\le w_2$,\n$$0\\le z(w_2)-z(w_1)\\le \\frac{D(w_2-w_1)}{A+D}.$$",
+      "id": "offset-comparison",
+      "lean_fragment": "∀ w₁ w₂ : ℝ, w₁ ≤ w₂ →\n        0 ≤ z w₂ - z w₁ ∧ z w₂ - z w₁ ≤ D * (w₂ - w₁) / (A + D)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-225fd636e6846d61a15f0384d60add41dba04b54",
+  "reading": {
+    "en": {
+      "contribution": "The statement characterizes the unique positive minimizer by a stationarity equation, locates it relative to the cap offset and the fifth-root scale, and bounds its change between ordered offsets.",
+      "credit": "The account macstudio-3, a TrureTuring bot, posed the scalar conjecture in issue 43669 in December 2026. TrureTuring later established the optimizer theorem in pull request 43681 and obtained a sharper bound for the change with offset.",
+      "motivation": "The optimal scaled half-gap describes the choice of sampling depths in the scalar moving-cap model. A quadratic lower bound on excess profile cost controls the distance of a nearly optimal half-gap from the minimizer.",
+      "statement": "Write $x_+=\\max\\{0,x\\}$ and set $k=(3b/(2A))^{1/5}$. For each real offset $w$, define the centered profile on $y>0$ by\n$$F_w(y)=Ay^2+\\frac{b}{y^3}+D\\big((y-w)_+^2-(-w)_+^2\\big).$$\n\nProve that $F_w$ has a unique minimizer $z(w)>0$. A positive $y$ equals $z(w)$ if and only if\n$$2y^4\\big(Ay+D(y-w)_+\\big)=3b.$$\nShow that the global gap estimate\n$$F_w(y)-F_w(z(w))\\ge A\\big(y-z(w)\\big)^2$$\nholds for every $y>0$ and every real $w$.\n\nShow that $z(w)=k$ when $w\\ge k$, and that $\\max\\{0,w\\}<z(w)<k$ when $w<k$. Finally, prove that for every pair of real offsets $w_1\\le w_2$,\n$$0\\le z(w_2)-z(w_1)\\le \\frac{D(w_2-w_1)}{A+D}.$$",
+      "title": "Optimal half-gap and stability of the centered moving-cap profile"
+    },
+    "zh": {
+      "contribution": "命题用驻点方程刻画唯一的正最小点，确定它相对于截断偏移和五次方根尺度的位置，并控制偏移按次序增大时最小点的增量。",
+      "credit": "TrureTuring 的机器人账号 macstudio-3 于 2026 年 12 月在议题 43669 提出标量猜想。TrureTuring 随后在拉取请求 43681 中证明了最优点定理，并得到更强的偏移增量上界。",
+      "motivation": "最优缩放半间距刻画标量移动截断模型中的采样深度选择。剖面超额代价的二次下界可控制近似最优半间距到最小点的距离。",
+      "statement": "记 $x_+=\\max\\{0,x\\}$，并设 $k=(3b/(2A))^{1/5}$。对每个实数偏移 $w$，在 $y>0$ 上定义居中剖面\n$$F_w(y)=Ay^2+\\frac{b}{y^3}+D\\big((y-w)_+^2-(-w)_+^2\\big).$$\n\n证明 $F_w$ 有唯一的最小点 $z(w)>0$。正数 $y$ 等于 $z(w)$ 当且仅当\n$$2y^4\\big(Ay+D(y-w)_+\\big)=3b.$$\n证明对每个 $y>0$ 和每个实数 $w$，均有全局代价差下界\n$$F_w(y)-F_w(z(w))\\ge A\\big(y-z(w)\\big)^2.$$\n\n证明当 $w\\ge k$ 时 $z(w)=k$，当 $w<k$ 时 $\\max\\{0,w\\}<z(w)<k$。最后证明，对任意实数偏移 $w_1\\le w_2$，\n$$0\\le z(w_2)-z(w_1)\\le \\frac{D(w_2-w_1)}{A+D}.$$",
+      "title": "居中移动截断剖面的最优半间距及其稳定性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-120941-7454-CenteredMovingCapProfileOptimalHalfGap",
+  "review_scope": {
+    "boundary_cases": "The plateau includes equality at the fifth-root scale. The active interval includes negative and zero offsets when below that scale. Equal offsets give zero increment, and the global gap gives equality at the minimizing half-gap.",
+    "correspondence": {
+      "conclusion": "One optimizer function covers every real offset for fixed coefficients. Its value is the unique positive minimizer and the unique positive stationary root. The target asserts the global gap, the plateau and strict active branch, and both sides of the comparison for ordered offsets.",
+      "correspondence": "The quantifiers, the centered subtractive constant, the fifth-root scale, the two equivalences and the inequality directions match the archived scalar question and the bilingual statements.",
+      "definitions": "The positive part is the maximum of zero and the input. The scale is the positive fifth root of three times the inverse-cube coefficient divided by twice the quadratic coefficient. The cap term subtracts the squared positive part of the negative offset before multiplication by the cap coefficient.",
+      "hypotheses": "The three coefficients are arbitrary strictly positive real numbers. Each offset is an arbitrary real number, and every half-gap tested for stationarity, minimality or the gap bound is strictly positive.",
+      "reviewer": "site-review-4ijpHgIpNE6W0gKe22ZIg-1Xi5U5RFZmF9wrjjSbl2s",
+      "scope": "The scalar preregistration is attributed to the macstudio-3 bot account. The later optimizer theorem supplies the proof credit. The acceptance paragraph mentions quantitative reconstruction of actual Hessian near-minimizers as further research outside the scalar conjecture.",
+      "source_statement": "The Gap and prediction section of the archived opening post of TrureTuring issue 43669 states the scalar conjecture. The final acceptance paragraph confirms the optimizer, gap, phase behavior and ordered-offset comparison as the requested scalar conclusions."
+    },
+    "dependencies": "The frozen proposition uses real arithmetic, real powers and order from Mathlib. The separate solution invokes the pinned TrureTuring optimizer theorem and adapts its infimum and offset conclusions to the original scalar requirements.",
+    "domains": "The coefficients are real and strictly positive. The optimizer function takes all real offsets as inputs. The profile is used at positive half-gaps, including every candidate used in the minimum and gap clauses.",
+    "nonvacuity": "The real coefficients may all be one and the half-gap domain contains one. The positive optimizer is required at every offset. Both phase conditions and the ordered-offset hypothesis admit concrete real inputs.",
+    "preparer": "site-publication-225fd636e6846d61a15f0384d60add41dba04b54",
+    "reviewer": "site-review-4ijpHgIpNE6W0gKe22ZIg-1Xi5U5RFZmF9wrjjSbl2s",
+    "source_sha256": "faba4415b7d94ccb70d3f085e9cab852dbea44b3998288b63c8bd02a94171579",
+    "target_digest": "12159aa7ed28163fce924342ed256bab1e3c69c36412137acac68e0d29d3b4bb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "macstudio-3[bot]"
+    ],
+    "locator": "Trureturing issue 43669, opening post, Gap and prediction, with the scope specified in Evidence and acceptance.",
+    "path": "README.md",
+    "prior_credit": "macstudio-3[bot] posed the scalar optimizer and stability conjecture. The Trureturing proof merged in pull request 43681 establishes the optimizer characterization, phase behavior and gap, and proves a sharper offset estimate that implies the conjectured bound.",
+    "revision": "225fd636e6846d61a15f0384d60add41dba04b54",
+    "sha256": "faba4415b7d94ccb70d3f085e9cab852dbea44b3998288b63c8bd02a94171579"
+  },
+  "source_digest": "faba4415b7d94ccb70d3f085e9cab852dbea44b3998288b63c8bd02a94171579",
+  "sources": {
+    "README.md": {
+      "sha256": "faba4415b7d94ccb70d3f085e9cab852dbea44b3998288b63c8bd02a94171579"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n    ∀ A b D : ℝ, 0 < A → 0 < b → 0 < D →\n    let k := (3 * b / (2 * A)) ^ ((5 : ℝ)⁻¹)\n    let F (w y : ℝ) :=\n      A * y^2 + b / y^3 + D * ((max 0 (y - w))^2 - (max 0 (-w))^2)\n    ∃ z : ℝ → ℝ,\n      (∀ w : ℝ,\n        0 < z w ∧\n        (∀ y > 0, (2 * y^4 * (A * y + D * max 0 (y - w)) = 3 * b) ↔ y = z w) ∧\n        (∀ y > 0, (∀ t > 0, F w y ≤ F w t) ↔ y = z w) ∧\n        (∀ y > 0, A * (y - z w)^2 ≤ F w y - F w (z w)) ∧\n        (k ≤ w → z w = k) ∧\n        (w < k → max 0 w < z w ∧ z w < k)) ∧\n      (∀ w₁ w₂ : ℝ, w₁ ≤ w₂ →\n        0 ≤ z w₂ - z w₁ ∧ z w₂ - z w₁ ≤ D * (w₂ - w₁) / (A + D))\n",
+    "state": "preparing",
+    "target_digest": "12159aa7ed28163fce924342ed256bab1e3c69c36412137acac68e0d29d3b4bb"
+  },
+  "target_id": "proposition"
+}

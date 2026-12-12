@@ -24,6 +24,30 @@
           "value": "最优点方程确定各个有限偏移下的缩放采样半间距。二次代价差下界给出近似最优点的距离控制，偏移比较则量化最优半间距随偏移的变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The plateau includes equality at the fifth-root scale. The active interval includes negative and zero offsets when below that scale. Equal offsets give zero increment, and the global gap gives equality at the minimizing half-gap.",
+        "correspondence": {
+          "conclusion": "One optimizer function covers every real offset for fixed coefficients. Its value is the unique positive minimizer and the unique positive stationary root. The target asserts the global gap, the plateau and strict active branch, and both sides of the comparison for ordered offsets.",
+          "correspondence": "The quantifiers, the centered subtractive constant, the fifth-root scale, the two equivalences and the inequality directions match the archived scalar question and the bilingual statements.",
+          "definitions": "The positive part is the maximum of zero and the input. The scale is the positive fifth root of three times the inverse-cube coefficient divided by twice the quadratic coefficient. The cap term subtracts the squared positive part of the negative offset before multiplication by the cap coefficient.",
+          "hypotheses": "The three coefficients are arbitrary strictly positive real numbers. Each offset is an arbitrary real number, and every half-gap tested for stationarity, minimality or the gap bound is strictly positive.",
+          "reviewer": "site-review-4ijpHgIpNE6W0gKe22ZIg-1Xi5U5RFZmF9wrjjSbl2s",
+          "scope": "The scalar preregistration is attributed to the macstudio-3 bot account. The later optimizer theorem supplies the proof credit. The acceptance paragraph mentions quantitative reconstruction of actual Hessian near-minimizers as further research outside the scalar conjecture.",
+          "source_statement": "The Gap and prediction section of the archived opening post of TrureTuring issue 43669 states the scalar conjecture. The final acceptance paragraph confirms the optimizer, gap, phase behavior and ordered-offset comparison as the requested scalar conclusions."
+        },
+        "dependencies": "The frozen proposition uses real arithmetic, real powers and order from Mathlib. The separate solution invokes the pinned TrureTuring optimizer theorem and adapts its infimum and offset conclusions to the original scalar requirements.",
+        "domains": "The coefficients are real and strictly positive. The optimizer function takes all real offsets as inputs. The profile is used at positive half-gaps, including every candidate used in the minimum and gap clauses.",
+        "evidence": {
+          "audit_sha256": "86d8ffe12c1259723c39005acedac99f1759579e98a9b7f2c5e6f8d6c17ea9f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1d4dcee6cc554cc326a058c271b94fef0aab31227cbba58e23d39f48055a81f"
+        },
+        "nonvacuity": "The real coefficients may all be one and the half-gap domain contains one. The positive optimizer is required at every offset. Both phase conditions and the ordered-offset hypothesis admit concrete real inputs.",
+        "preparer": "site-publication-225fd636e6846d61a15f0384d60add41dba04b54",
+        "reviewer": "site-review-4ijpHgIpNE6W0gKe22ZIg-1Xi5U5RFZmF9wrjjSbl2s",
+        "source_sha256": "faba4415b7d94ccb70d3f085e9cab852dbea44b3998288b63c8bd02a94171579",
+        "target_digest": "12159aa7ed28163fce924342ed256bab1e3c69c36412137acac68e0d29d3b4bb"
+      },
       "source": {
         "authors": [
           "macstudio-3[bot]"
@@ -34,7 +58,7 @@
         "revision": "225fd636e6846d61a15f0384d60add41dba04b54",
         "sha256": "faba4415b7d94ccb70d3f085e9cab852dbea44b3998288b63c8bd02a94171579"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "12159aa7ed28163fce924342ed256bab1e3c69c36412137acac68e0d29d3b4bb"
     }
   }
